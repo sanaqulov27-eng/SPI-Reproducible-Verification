@@ -48,6 +48,15 @@ run(os.path.join(sc, 'aggregation_check.py'), PD, OUT)
 run(os.path.join(sc, 'descriptives_geo_rank.py'), PD, OUT)
 run(os.path.join(sc, 'vintage_revisions.py'), VD, OUT)
 run(os.path.join(sc, 'claims_register_postprocess.py'), os.path.join(ROOT, 'claims', 'claims_input_original.csv'), os.path.join(OUT, 'project_claims_audit.csv'))
+# second-review analyses (mutation test, threshold/rounding/rank checks, decompositions); the report docx is optional
+rep = os.path.join(ROOT, 'claims', 'report.docx')
+run(os.path.join(sc, 'review_round3.py'), ROOT, OUT, *( [rep] if os.path.exists(rep) else [] ))
+# official R aggregation code, executed verbatim, if R is available
+import shutil
+if shutil.which('Rscript'):
+    run(os.path.join(sc, 'r_dynamic_check.py'), ROOT, OUT)
+else:
+    print('Rscript not found: skipping r_dynamic_check.py (see README)')
 # figures read results/ and raw_vintages/ under the package root; only run for the default output location
 if os.path.abspath(a.out) == os.path.join(ROOT, 'results'):
     run(os.path.join(sc, 'make_figures.py'), ROOT, FIG)

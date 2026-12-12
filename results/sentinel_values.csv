@@ -1,0 +1,3 @@
+file,column,n_cells,values,years,economies
+SPI_index.csv,SPI.DIM5.1.INDEX,2994,-99 (n=2994),2004-2024,181
+SPI_index.csv,SPI.DIM5.5.INDEX,3076,-99 (n=3076),2004-2024,181

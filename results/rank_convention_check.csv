@@ -1,0 +1,5 @@
+column,convention,verified
+rank_min,competition 1-2-2-4,True
+rank_dense,dense 1-2-2-3,True
+rank_min_rounded2,competition 1-2-2-4,True
+rank_min_rounded1,competition 1-2-2-4,True

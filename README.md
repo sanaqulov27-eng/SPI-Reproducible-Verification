@@ -1,4 +1,4 @@
-# World Bank SPI v4.0: Reproducible Verification Framework (v1.1.0)
+# World Bank SPI v4.0: Reproducible Verification Framework (v1.2.0)
 
 Verification layer for the World Bank Statistical Performance Indicators (SPI), release v4.0
 (commit `2dd02f746cb4e2159281adc74d6865f948e90ce1`). Accompanies the Scientific Data Data Descriptor
@@ -29,8 +29,14 @@ Every input is verified against `source_hashes.csv` before any analysis; the run
 `run_all.py` regenerates `results/`, `figures/` and `uzbekistan_claims_register.xlsx`. The results shipped in this
 package are byte-identical to a fresh offline run.
 
-Note: the Dockerfile was written but has not been built by the author of this package; if it fails, use the
-`pip install` route, which was tested.
+The continuous-integration workflow `.github/workflows/reproduce.yml` builds the Docker image on every push, runs the
+pipeline offline inside it (`--network none`) and compares every results table with the shipped copy; a second job runs
+the official R aggregation code (`scripts/r_dynamic_check.py`). A run in a fresh virtual environment with the pinned
+versions reproduces every results table byte for byte.
+
+Optional parts of the run: `scripts/r_dynamic_check.py` needs R 4.3.3 with dplyr, zoo and readr (skipped if `Rscript`
+is not found); the transcription check in `scripts/review_round3.py` needs `python-docx` and the unpublished report as
+`claims/report.docx` (skipped otherwise; its output `results/transcription_check.csv` is shipped).
 
 ## Contents
 
@@ -50,15 +56,21 @@ Note: the Dockerfile was written but has not been built by the author of this pa
 | `claims/claims_input_original.csv` | Register input before post-processing |
 | `uzbekistan_claims_register.xlsx` | Register with summary sheets |
 | `figures/` | Figures 1 to 3 of the paper |
+| `results/project_claims_audit_v1.2.csv` | Register with four-category status and `Public_article_location` |
+| `results/mutation_test*.csv` | Synthetic-error (mutation) test of the register |
+| `results/transcription_check.csv` | Automated re-extraction of every claim from the report |
+| `results/r_index_output.csv`, `r_dynamic_check_summary.csv` | Official R aggregation code executed and compared |
+| `results/framework_mapping.csv` | Framework dimensions/indicators vs released columns |
+| `results/*_check.csv`, `*_decomposition*.csv`, `forward_fill_runs.csv`, `geo_rule_by_release.csv`, `sentinel_values.csv`, `revision_threshold_sensitivity.csv` | Second-review analyses (`scripts/review_round3.py`) |
 | `scripts/` | All code; `verification_notebook.ipynb` walks through it |
 
 ## Licences
 
-Code: MIT. Tables derived by the author: CC BY 4.0. World Bank files (`raw_pinned/`, `raw_vintages/`) are redistributed
+The deposit (code and tables derived by the author) is released under CC BY 4.0. World Bank files (`raw_pinned/`, `raw_vintages/`) are redistributed
 unmodified under the World Bank's CC BY 4.0 licence (https://github.com/worldbank/SPI). The register contains only
 numbers and labels extracted from the report, not report text.
 
 ## Limitations
 
 Arithmetic and consistency only; not data quality. One economy and one report in the worked example.
-Causes of revisions are not attributed. See the paper.
+Revisions are quantified and decomposed, but their causes are not attributed to documented upstream events. See the paper.

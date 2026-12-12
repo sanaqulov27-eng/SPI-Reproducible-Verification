@@ -1,0 +1,11 @@
+mutation_group,FAIL,NOT_VERIFIABLE,VINTAGE_DIFFERENCE
+field_not_in_release,0,3,0
+off_by_one_rank,16,0,0
+rounding_slip,502,0,0
+swapped_year,226,0,17
+transposed_digits,242,0,0
+truncation_instead_of_rounding,23,0,0
+value_from_v2.0,0,0,34
+value_from_v3.0,0,0,18
+wrong_digit,246,0,3
+wrong_sign,8,0,0

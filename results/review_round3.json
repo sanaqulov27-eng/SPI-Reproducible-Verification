@@ -1,0 +1,321 @@
+{
+ "p3_missing": {
+  "total": 257,
+  "by_cause": {
+   "SDG 13 (climate) only missing (year 2004)": 215,
+   "no SDG indicator for the economy in any year": 42
+  },
+  "economies_no_sdg": [
+   "CHI",
+   "XKX"
+  ],
+  "years_sdg13_only": [
+   2004
+  ],
+  "sdg13_missing_any": 257,
+  "sdg13_missing_excl_2004": 40
+ },
+ "mapping": {
+  "framework_dimensions": 22,
+  "dimensions_with_indicator_in_output": 14,
+  "scored_dimension_columns": 15,
+  "metadata_indicator_ids": 59,
+  "metadata_ids_in_output": 51,
+  "metadata_ids_not_in_output": [
+   "SPI.D2.3.DSAS",
+   "SPI.D3.14.LFWT",
+   "SPI.D4.2.1.SPL",
+   "SPI.D4.2.2.EDU",
+   "SPI.D4.2.4.LBR",
+   "SPI.D4.4.SOPC",
+   "SPI.D5.3.DISK",
+   "SPI.D5.4.DIPN"
+  ],
+  "output_indicator_fields": 52,
+  "output_fields_not_in_metadata": [
+   "SPI.D3.NA"
+  ],
+  "fields_entering_formulas": 46,
+  "published_not_entering": [
+   "SPI.D2.2.Machine.readable",
+   "SPI.D2.2.Non.proprietary",
+   "SPI.D2.2.Download.options",
+   "SPI.D2.2.Metadata.available",
+   "SPI.D2.2.Terms.of.use",
+   "SPI.D3.NA"
+  ]
+ },
+ "thresholds": {
+  "any_count_differs_1e9_vs_1e6": false,
+  "cells_between_1e9_and_1e6": 0,
+  "overall": [
+   {
+    "pair": "v1.0->v2.0",
+    "n_common": 689,
+    "revised_gt_1e9": 62,
+    "revised_gt_1e6": 62,
+    "revised_ge_0_005": 62
+   },
+   {
+    "pair": "v2.0->v3.0",
+    "n_common": 1237,
+    "revised_gt_1e9": 1047,
+    "revised_gt_1e6": 1047,
+    "revised_ge_0_005": 1042
+   },
+   {
+    "pair": "v3.0->v4.0",
+    "n_common": 1425,
+    "revised_gt_1e9": 863,
+    "revised_gt_1e6": 863,
+    "revised_ge_0_005": 863
+   },
+   {
+    "pair": "v1.0->v4.0",
+    "n_common": 689,
+    "revised_gt_1e9": 598,
+    "revised_gt_1e6": 598,
+    "revised_ge_0_005": 594
+   }
+  ]
+ },
+ "ranking": {
+  "checks": {
+   "rank_min": true,
+   "rank_dense": true,
+   "rank_min_rounded2": true,
+   "rank_min_rounded1": true
+  },
+  "uzb_tie_group_1dp": [
+   {
+    "iso3c": "ISL",
+    "SPI.INDEX": 81.4704,
+    "rank_min_rounded1": 57
+   },
+   {
+    "iso3c": "RUS",
+    "SPI.INDEX": 81.5008,
+    "rank_min_rounded1": 57
+   },
+   {
+    "iso3c": "UZB",
+    "SPI.INDEX": 81.4908,
+    "rank_min_rounded1": 57
+   }
+  ],
+  "next_economy_rank_after_tie": 60
+ },
+ "engine_reproduces_Actual_raw_WB": true,
+ "v4_tag_file_equals_pinned_file": true,
+ "rounding": {
+  "half_up_after_10dp": 251,
+  "half_even_after_10dp": 251,
+  "half_up_on_binary_value": 250,
+  "python_builtin_round": 250
+ },
+ "rounding_changed_claims": [
+  {
+   "Metric": "Norway \u2014 P4",
+   "Year": 2024,
+   "Expected": 88.2,
+   "raw": 88.14999999999999
+  }
+ ],
+ "mutation": {
+  "mutants": 1338,
+  "passed_undetected": 0,
+  "by_status": {
+   "FAIL": 1263,
+   "VINTAGE_DIFFERENCE": 72,
+   "NOT_VERIFIABLE": 3
+  },
+  "by_type": {
+   "field_not_in_release": {
+    "FAIL": 0,
+    "NOT_VERIFIABLE": 3,
+    "VINTAGE_DIFFERENCE": 0
+   },
+   "off_by_one_rank": {
+    "FAIL": 16,
+    "NOT_VERIFIABLE": 0,
+    "VINTAGE_DIFFERENCE": 0
+   },
+   "rounding_slip": {
+    "FAIL": 502,
+    "NOT_VERIFIABLE": 0,
+    "VINTAGE_DIFFERENCE": 0
+   },
+   "swapped_year": {
+    "FAIL": 226,
+    "NOT_VERIFIABLE": 0,
+    "VINTAGE_DIFFERENCE": 17
+   },
+   "transposed_digits": {
+    "FAIL": 242,
+    "NOT_VERIFIABLE": 0,
+    "VINTAGE_DIFFERENCE": 0
+   },
+   "truncation_instead_of_rounding": {
+    "FAIL": 23,
+    "NOT_VERIFIABLE": 0,
+    "VINTAGE_DIFFERENCE": 0
+   },
+   "value_from_v2.0": {
+    "FAIL": 0,
+    "NOT_VERIFIABLE": 0,
+    "VINTAGE_DIFFERENCE": 34
+   },
+   "value_from_v3.0": {
+    "FAIL": 0,
+    "NOT_VERIFIABLE": 0,
+    "VINTAGE_DIFFERENCE": 18
+   },
+   "wrong_digit": {
+    "FAIL": 246,
+    "NOT_VERIFIABLE": 0,
+    "VINTAGE_DIFFERENCE": 3
+   },
+   "wrong_sign": {
+    "FAIL": 8,
+    "NOT_VERIFIABLE": 0,
+    "VINTAGE_DIFFERENCE": 0
+   }
+  }
+ },
+ "register_v12": {
+  "status": {
+   "PASS": 251
+  },
+  "public": 104,
+  "public_by_location": {
+   "Article Table 3 (p. 5)": 64,
+   "Article Table 2 (pp. 4-5)": 36,
+   "Article abstract (p. 1) and Table 2 (pp. 4-5)": 2,
+   "Article text (p. 5): CPI base-year indicator 1.0 (2023) to 0.5 (2024)": 2
+  }
+ },
+ "transcription": {
+  "claims": 251,
+  "agree": 251,
+  "disagree": []
+ },
+ "decomposition": {
+  "n_revised": 863,
+  "shares": {
+   "SPI.INDEX.PIL1": 0.7403,
+   "SPI.INDEX.PIL2": 0.0,
+   "SPI.INDEX.PIL3": 0.0,
+   "SPI.INDEX.PIL4": 0.2358,
+   "SPI.INDEX.PIL5": 0.0239
+  },
+  "sole_driver": {
+   "SPI.INDEX.PIL1": 169,
+   "SPI.INDEX.PIL2": 0,
+   "SPI.INDEX.PIL3": 0,
+   "SPI.INDEX.PIL4": 485,
+   "SPI.INDEX.PIL5": 3
+  },
+  "n_single_pillar": 657
+ },
+ "pillar_revision_steps": [
+  {
+   "pillar": "SPI.INDEX.PIL1",
+   "n_revised": 367,
+   "share_multiple_of_5": 0.9918256130790191,
+   "share_multiple_of_20": 0.5504087193460491,
+   "median_abs": 20.0
+  },
+  {
+   "pillar": "SPI.INDEX.PIL2",
+   "n_revised": 0,
+   "share_multiple_of_5": NaN,
+   "share_multiple_of_20": NaN,
+   "median_abs": 0
+  },
+  {
+   "pillar": "SPI.INDEX.PIL3",
+   "n_revised": 0,
+   "share_multiple_of_5": NaN,
+   "share_multiple_of_20": NaN,
+   "median_abs": 0
+  },
+  {
+   "pillar": "SPI.INDEX.PIL4",
+   "n_revised": 691,
+   "share_multiple_of_5": 0.05499276410998553,
+   "share_multiple_of_20": 0.0,
+   "median_abs": 1.7000000000000028
+  },
+  {
+   "pillar": "SPI.INDEX.PIL5",
+   "n_revised": 13,
+   "share_multiple_of_5": 0.9230769230769231,
+   "share_multiple_of_20": 0.0,
+   "median_abs": 10.0
+  }
+ ],
+ "forward_fill": {
+  "v2.0->v3.0": {
+   "series_with_changes": 3724,
+   "cells": 7963,
+   "single_run": 3499,
+   "single_run_to_end": 2943,
+   "single_run_to_end_constant_new": 2899,
+   "single_run_to_end_constant_old_and_new": 2888,
+   "cells_in_single_run_to_end": 4380
+  },
+  "v3.0->v4.0": {
+   "series_with_changes": 558,
+   "cells": 2963,
+   "single_run": 495,
+   "single_run_to_end": 259,
+   "single_run_to_end_constant_new": 194,
+   "single_run_to_end_constant_old_and_new": 181,
+   "cells_in_single_run_to_end": 1642
+  }
+ },
+ "geo_rule": [
+  {
+   "release": "v1.0",
+   "rule_in_code": false,
+   "line": NaN,
+   "prose_mentions_second_admin_level": 0
+  },
+  {
+   "release": "v2.0",
+   "rule_in_code": true,
+   "line": 1200.0,
+   "prose_mentions_second_admin_level": 0
+  },
+  {
+   "release": "v3.0",
+   "rule_in_code": true,
+   "line": 1201.0,
+   "prose_mentions_second_admin_level": 0
+  },
+  {
+   "release": "v4.0",
+   "rule_in_code": true,
+   "line": 1309.0,
+   "prose_mentions_second_admin_level": 0
+  }
+ ],
+ "sentinels": [
+  {
+   "file": "SPI_index.csv",
+   "column": "SPI.DIM5.1.INDEX",
+   "n_cells": 2994,
+   "values": "-99 (n=2994)",
+   "years": "2004-2024",
+   "economies": 181
+  },
+  {
+   "file": "SPI_index.csv",
+   "column": "SPI.DIM5.5.INDEX",
+   "n_cells": 3076,
+   "values": "-99 (n=3076)",
+   "years": "2004-2024",
+   "economies": 181
+  }
+ ]
+}
