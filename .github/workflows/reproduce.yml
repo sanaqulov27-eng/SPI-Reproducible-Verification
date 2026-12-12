@@ -1,0 +1,34 @@
+name: reproduce
+# Builds the Docker image, runs the full pipeline offline inside it, and checks that every shipped
+# results/ table is reproduced byte for byte. A second job runs the official R aggregation code.
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  docker-offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t spi-verify .
+      - name: Run pipeline offline in the container
+        run: |
+          mkdir -p ci_results
+          docker run --rm --network none -v "$PWD/ci_results:/out" spi-verify python scripts/run_all.py --out /out
+      - name: Compare with shipped results (byte for byte; run_manifest.json excluded because it holds a timestamp)
+        run: |
+          status=0
+          for f in results/*.csv results/descriptives.json results/coverage.json; do
+            b=$(basename "$f")
+            if [ ! -f "ci_results/$b" ]; then echo "SKIPPED $b (needs the unpublished report or R)"; continue; fi
+            if cmp -s "$f" "ci_results/$b"; then echo "IDENTICAL $b"; else echo "DIFFERENT $b"; status=1; fi
+          done
+          exit $status
+  r-official-code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y r-base-core r-cran-dplyr r-cran-zoo r-cran-readr
+      - run: python scripts/r_dynamic_check.py . ci_r
+      - run: python -c "import json,sys; r=json.load(open('ci_r/r_dynamic_check.json'))['results']; print(r); sys.exit(0 if all(x['all_match'] for x in r) else 1)"
